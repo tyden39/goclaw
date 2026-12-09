@@ -194,6 +194,8 @@ Key difference: non-streaming wraps the entire request in `RetryDo`. Streaming r
 | Gemini compatibility | N/A | Skip empty `content` field in assistant messages with tool_calls |
 | OpenRouter compatibility | N/A | Model must contain `/` (e.g., `anthropic/claude-...`); unprefixed falls back to default |
 
+Anthropic Native omits `temperature` for Claude 4.7 and later, Claude Mythos Preview, and Claude Opus and Sonnet 4.6.
+
 ---
 
 ## 5. Retry Logic

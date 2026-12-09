@@ -2,6 +2,7 @@ package providers
 
 import (
 	"encoding/json"
+	"strconv"
 	"strings"
 )
 
@@ -213,10 +214,8 @@ func (p *AnthropicProvider) buildRequestBody(model string, req ChatRequest, stre
 	if v, ok := req.Options[OptMaxTokens]; ok {
 		body["max_tokens"] = v
 	}
-	if v, ok := req.Options[OptTemperature]; ok {
-		if !anthropicSkipsTemperature(model) {
-			body["temperature"] = v
-		}
+	if v, ok := req.Options[OptTemperature]; ok && !anthropicSkipsTemperature(model) {
+		body["temperature"] = v
 	}
 
 	// Enable extended thinking if thinking_level is set
@@ -237,28 +236,34 @@ func (p *AnthropicProvider) buildRequestBody(model string, req ChatRequest, stre
 	return body
 }
 
-// anthropicSkipsTemperature reports whether the Messages API rejects sampling
-// parameters for this model. Claude Opus/Sonnet 4.6+ and Opus 4.7+ return HTTP
-// 400 when temperature (and top_p/top_k) are included; omit them entirely.
+// anthropicSkipsTemperature follows the Messages API sampling deprecation for
+// Claude 4.7 and later. It also preserves the existing omission for Opus and
+// Sonnet 4.6.
 func anthropicSkipsTemperature(model string) bool {
-	m := strings.ToLower(model)
-	for _, family := range []string{"claude-opus-4-", "claude-sonnet-4-"} {
-		after, ok := strings.CutPrefix(m, family)
-		if !ok {
-			continue
-		}
-		minor := 0
-		for _, c := range after {
-			if c < '0' || c > '9' {
-				break
-			}
-			minor = minor*10 + int(c-'0')
-		}
-		if minor >= 6 {
-			return true
-		}
+	name, ok := strings.CutPrefix(strings.ToLower(model), "claude-")
+	if !ok {
+		return false
 	}
-	return false
+	if name == "mythos-preview" {
+		return true
+	}
+	family, version, _ := strings.Cut(name, "-")
+	switch family {
+	case "opus", "sonnet", "haiku", "fable", "mythos":
+	default:
+		return false
+	}
+	majorPart, suffix, _ := strings.Cut(version, "-")
+	major, err := strconv.Atoi(majorPart)
+	if err != nil || major < 4 {
+		return false
+	}
+	if major >= 5 {
+		return true
+	}
+	minorPart, _, _ := strings.Cut(suffix, "-")
+	minor, err := strconv.Atoi(minorPart)
+	return err == nil && (minor >= 7 || (minor == 6 && (family == "opus" || family == "sonnet")))
 }
 
 // anthropicThinkingBudget maps a thinking level to a token budget.

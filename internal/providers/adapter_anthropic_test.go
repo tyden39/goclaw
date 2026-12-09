@@ -150,10 +150,21 @@ func TestAnthropicAdapterToRequest_Thinking(t *testing.T) {
 	}
 }
 
-func TestAnthropicAdapterToRequest_SkipsTemperatureForClaude46(t *testing.T) {
+func TestAnthropicAdapterToRequest_SkipsTemperatureForUnsupportedModels(t *testing.T) {
 	adapter, _ := NewAnthropicAdapter(ProviderConfig{APIKey: "sk-test"})
 
-	for _, model := range []string{"claude-opus-4-6", "claude-sonnet-4-6", "claude-opus-4-7-20260501"} {
+	for _, model := range []string{
+		"claude-opus-4-6",
+		"claude-sonnet-4-6",
+		"claude-opus-4-7-20260501",
+		"claude-opus-4-8",
+		"claude-opus-5",
+		"claude-sonnet-5",
+		"claude-haiku-5-5",
+		"claude-fable-5-2",
+		"claude-mythos-5-2",
+		"claude-mythos-preview",
+	} {
 		t.Run(model, func(t *testing.T) {
 			req := ChatRequest{
 				Model:    model,
