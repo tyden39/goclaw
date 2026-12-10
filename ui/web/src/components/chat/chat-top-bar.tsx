@@ -126,7 +126,7 @@ export function ChatTopBar({ agentId, isRunning, isBusy, activity, teamTasks, on
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
           </button>
         ) : (
-          <span className="text-xs text-muted-foreground/50">Ready</span>
+          <span className="text-xs text-muted-foreground">Ready</span>
         )}
 
         {/* Task panel toggle — visible when there are (or recently were) team tasks */}

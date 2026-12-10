@@ -24,8 +24,10 @@ export function SidebarItem({
 
   const className = cn(
     "flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
-    "hover:bg-accent hover:text-accent-foreground",
-    active && "bg-accent text-accent-foreground font-medium",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
+    active
+      ? "bg-sidebar-accent text-sidebar-accent-foreground font-bold shadow-[inset_2px_0_var(--sidebar-primary)]"
+      : "hover:bg-accent hover:text-accent-foreground",
     collapsed && "justify-center px-2",
   );
 
@@ -58,6 +60,7 @@ export function SidebarItem({
   return (
     <Link
       to={to}
+      aria-current={active ? "page" : undefined}
       className={className}
       title={collapsed ? label : undefined}
     >

@@ -142,7 +142,7 @@ export function ChatInput({
 
       {/* Input container — attach + textarea + send/stop inside one rounded box.
           items-end aligns icons with bottom of textarea when multi-line; single-line stays tight because textarea auto-sizes via useLayoutEffect above. */}
-      <div className="flex items-end rounded-xl border bg-background/95 backdrop-blur-sm shadow-sm transition-colors focus-within:ring-1 focus-within:ring-ring">
+      <div className="flex items-end rounded-xl border bg-card text-card-foreground backdrop-blur-sm shadow-sm transition-colors focus-within:ring-1 focus-within:ring-ring">
         {/* Attach button inside input */}
         <button
           type="button"
@@ -229,7 +229,7 @@ export function ChatInput({
                 onClick={handleSend}
                 disabled={!value.trim() || disabled}
                 title={t("sendFollowUp")}
-                className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground enabled:hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -248,7 +248,7 @@ export function ChatInput({
               onClick={handleSend}
               disabled={!hasContent || disabled}
               title={t("sendMessageTitle")}
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground enabled:hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <Send className="h-4 w-4" />
             </button>
